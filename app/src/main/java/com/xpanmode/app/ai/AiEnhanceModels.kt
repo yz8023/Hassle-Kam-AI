@@ -39,6 +39,9 @@ enum class AiEnhanceLevel(val code: Int, val titleVi: String, val shortVi: Strin
     STRONG(2, "Khử nhiễu & Đen sâu", "Sâu"),
     COLOROS_EXT(3, "ColorOS (AI gốc máy)", "ColorOS");
 
+    val title: String get() = com.xpanmode.app.tr(titleVi)
+    val shortTitle: String get() = com.xpanmode.app.tr(shortVi)
+
     fun next(): AiEnhanceLevel = when (this) {
         OFF -> LIGHT
         LIGHT -> STRONG

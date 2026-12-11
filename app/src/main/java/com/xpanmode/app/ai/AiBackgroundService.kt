@@ -25,6 +25,7 @@ class AiBackgroundService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        com.xpanmode.app.I18n.init(com.xpanmode.app.Prefs(this).lang)
         createNotificationChannel()
     }
 
@@ -97,12 +98,12 @@ class AiBackgroundService : Service() {
             Notification.Builder(this)
         }
         val text = if (pct > 0) {
-            "Đang khử nhiễu & tối ưu đen sâu: $pct% (còn $pending ảnh)..."
+            com.xpanmode.app.tr("Đang khử nhiễu & tối ưu đen sâu: {0}% (còn {1} ảnh)...", pct, pending)
         } else {
-            "Còn $pending ảnh đang xử lý..."
+            com.xpanmode.app.tr("Còn {0} ảnh đang xử lý...", pending)
         }
         return builder
-            .setContentTitle("Hassle Kam đang xử lý ảnh ngầm")
+            .setContentTitle(com.xpanmode.app.tr("Hassle Kam đang xử lý ảnh ngầm"))
             .setContentText(text)
             .setProgress(100, pct.coerceIn(0, 100), pct <= 0)
             .setSmallIcon(android.R.drawable.ic_menu_camera)
@@ -114,10 +115,10 @@ class AiBackgroundService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Hassle Kam AI Processing",
+                com.xpanmode.app.tr("Xử lý AI Hassle Kam"),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Xử lý ảnh và AI khử nhiễu ngầm sau khi chụp"
+                description = com.xpanmode.app.tr("Xử lý ảnh và AI khử nhiễu ngầm sau khi chụp")
                 setShowBadge(false)
             }
             val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
@@ -147,8 +148,8 @@ class AiBackgroundService : Service() {
                     Notification.Builder(context)
                 }
                 val notif = builder
-                    .setContentTitle("Hassle Kam đang xử lý ảnh ngầm")
-                    .setContentText("Đang khử nhiễu & tối ưu đen sâu: $pct% (còn $pending ảnh)...")
+                    .setContentTitle(com.xpanmode.app.tr("Hassle Kam đang xử lý ảnh ngầm"))
+                    .setContentText(com.xpanmode.app.tr("Đang khử nhiễu & tối ưu đen sâu: {0}% (còn {1} ảnh)...", pct, pending))
                     .setProgress(100, pct.coerceIn(0, 100), false)
                     .setSmallIcon(android.R.drawable.ic_menu_camera)
                     .setOngoing(true)

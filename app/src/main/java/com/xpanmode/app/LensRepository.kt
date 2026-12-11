@@ -279,7 +279,7 @@ class LensRepository(ctx: Context) {
     fun report(): String {
         val sb = StringBuilder()
         sb.append(tr("Camera ID hệ thống: ")).append(listedIds.joinToString()).append('\n')
-        sb.append("Camera logic (multi-cam): ")
+        sb.append(tr("Camera logic (multi-cam): "))
             .append(if (logicalIds.isEmpty()) tr("không có") else logicalIds.joinToString()).append('\n')
         sb.append(tr("Ống kính đọc được: ")).append(lenses.size).append('\n')
         sb.append(tr("Mức phần cứng Camera2: "))
@@ -307,7 +307,7 @@ class LensRepository(ctx: Context) {
                 .append(l.jpegSize.height).append(")\n")
             sb.append("   OIS: ").append(if (l.hasOis) tr("có") else tr("không"))
                 .append(" · RAW: ").append(if (l.rawSize != null) tr("có") else tr("không"))
-                .append(tr(" · Mở: ")).append(if (l.standalone) tr("trực tiếp") else if (l.parentId != null) "qua camera logic ${l.parentId}" else "qua zoom camera ${fallbackBackId()}")
+                .append(tr(" · Mở: ")).append(if (l.standalone) tr("trực tiếp") else if (l.parentId != null) tr("qua camera logic {0}", l.parentId) else tr("qua zoom camera {0}", fallbackBackId()))
                 .append("\n")
             val hz = hqSize(l)
             sb.append(tr("   HQ (độ phân giải tối đa): "))
@@ -335,7 +335,7 @@ class LensRepository(ctx: Context) {
                 }
             }
             val label = if (names.isEmpty()) tr("không mở cho app ngoài") else names.joinToString(", ")
-            if (l.standalone) label else "$label (qua ID $targetId)"
+            if (l.standalone) label else tr("{0} (qua ID {1})", label, targetId)
         } catch (_: Throwable) {
             tr("không mở cho app ngoài")
         }

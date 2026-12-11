@@ -9,9 +9,9 @@ class Prefs(ctx: Context) {
     }
     private val sp = ctx.getSharedPreferences("xpan_mode", Context.MODE_PRIVATE)
 
-    /** Ngôn ngữ giao diện: 0 = theo máy, 1 = Tiếng Việt, 2 = English. */
+    /** Ngôn ngữ giao diện: 0 = theo máy, 1 = Tiếng Việt, 2 = English, 3 = 简体中文 (mặc định). */
     var lang: Int
-        get() = sp.getInt("lang", 0)
+        get() = sp.getInt("lang", I18n.ZH)
         set(v) = sp.edit().putInt("lang", v).apply()
 
     /** Hiệu ứng chuyển cảnh khi đổi ống kính: 0 = zoom blur, 1 = đóng màn chập. */

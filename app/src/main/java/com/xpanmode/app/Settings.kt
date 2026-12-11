@@ -529,7 +529,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
         titles.addView(t2)
         bar.addView(titles, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val done = TextView(context)
-        done.text = "Xong"
+        done.text = tr("Xong")
         done.textSize = 14f
         done.typeface = Typeface.DEFAULT_BOLD
         done.setTextColor(Color.WHITE)
@@ -563,7 +563,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
             var curAi = com.xpanmode.app.ai.AiEnhanceLevel.fromCode(prefs.aiEnhance)
             val r = row(c1, SIcon.LENS, tr("AI làm mịn & tăng nét (Offline)"), tr("4 mức: Tắt / AI Nhẹ (65% Neural) / AI Mạnh (100% Neural AI 2x tái tạo nét & khử nhiễu chạy ngầm) / ColorOS (AI gốc máy).")) as LinearLayout
             val badge = TextView(context).apply {
-                text = curAi.shortVi
+                text = curAi.shortTitle
                 textSize = 12f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(if (curAi.code > 0) ORANGE else sub)
@@ -573,7 +573,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
             r.setOnClickListener {
                 curAi = curAi.next()
                 prefs.aiEnhance = curAi.code
-                badge.text = curAi.shortVi
+                badge.text = curAi.shortTitle
                 badge.setTextColor(if (curAi.code > 0) ORANGE else sub)
                 it.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
             }
@@ -642,13 +642,13 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
         toggleRow(cx2, SIcon.LENS, tr("Màu thân máy: xanh rêu"), tr("Phiên bản màu xanh rêu của giao diện X2D II (thân, khối màn hình, phím, nút tiêu cự, tay cầm). Tắt: đen xám như mặc định. Áp dụng khi đóng Cài đặt."), prefs.x2dGreen) { prefs.x2dGreen = it }
 
         // --- Ngôn ngữ
-        section(col, "NGÔN NGỮ / LANGUAGE")
+        section(col, tr("NGÔN NGỮ"))
         val cl = card(col)
-        row(cl, SIcon.DEVICE, tr("Ngôn ngữ"), tr("Tự động: theo ngôn ngữ của máy (tiếng Việt hoặc English)."))
+        row(cl, SIcon.DEVICE, tr("Ngôn ngữ"), tr("Tự động: theo ngôn ngữ của máy (Tiếng Việt / English / 中文)."))
         val chips = LinearLayout(context)
         chips.orientation = LinearLayout.HORIZONTAL
         chips.setPadding(dp(14f), 0, dp(14f), dp(14f))
-        val langs = listOf(0 to tr("Tự động"), 1 to "Tiếng Việt", 2 to "English")
+        val langs = listOf(0 to tr("Tự động"), 3 to "简体中文", 2 to "English", 1 to "Tiếng Việt")
         val chipViews = ArrayList<Pair<TextView, Int>>()
         fun refreshChips() {
             for ((tv, v) in chipViews) {
@@ -660,7 +660,8 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
         for ((i, pr) in langs.withIndex()) {
             val tv = TextView(context)
             tv.text = pr.second
-            tv.textSize = 14f
+            tv.textSize = 13f
+            tv.setSingleLine()
             tv.typeface = Typeface.DEFAULT_BOLD
             tv.gravity = Gravity.CENTER
             tv.setPadding(0, dp(11f), 0, dp(11f))
@@ -672,7 +673,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
                 (context as? android.app.Activity)?.recreate()
             }
             val lp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            if (i > 0) lp.leftMargin = dp(8f)
+            if (i > 0) lp.leftMargin = dp(6f)
             chips.addView(tv, lp)
             chipViews.add(tv to pr.first)
         }
@@ -694,7 +695,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
                 tv.setTextColor(if (sel) ORANGE else Theme.ink)
             }
         }
-        for ((i, pr) in listOf(0 to "Zoom blur", 1 to tr("Đóng màn chập")).withIndex()) {
+        for ((i, pr) in listOf(0 to tr("Zoom blur"), 1 to tr("Đóng màn chập")).withIndex()) {
             val tv = TextView(context)
             tv.text = pr.second
             tv.textSize = 14f
@@ -753,7 +754,7 @@ class SettingsView(ctx: Context, private val prefs: Prefs, private val lensRepor
         credit.setPadding(0, dp(4f), 0, 0)
         col.addView(credit)
         val ver = TextView(context)
-        ver.text = "Version " + (try { context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (_: Throwable) { null } ?: "")
+        ver.text = tr("Version ") + (try { context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (_: Throwable) { null } ?: "")
         ver.textSize = 11f
         ver.letterSpacing = 0.04f
         ver.gravity = Gravity.CENTER

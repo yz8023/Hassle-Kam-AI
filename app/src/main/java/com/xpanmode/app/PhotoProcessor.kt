@@ -94,7 +94,7 @@ object PhotoProcessor {
      */
     fun errText(t: Throwable): String {
         val top = t.stackTrace.firstOrNull()
-        return "${t.javaClass.simpleName}: ${t.message ?: "(không có mô tả)"}" +
+        return "${t.javaClass.simpleName}: ${t.message ?: tr("(không có mô tả)")}" +
             (if (top != null) " @${top.fileName}:${top.lineNumber}" else "")
     }
 
@@ -371,12 +371,12 @@ object PhotoProcessor {
                 val dtSec = String.format(Locale.US, "%.1f", (SystemClock.elapsedRealtime() - tAi0) / 1000.0)
                 val err = AiEnhancerHolder.lastError
                 aiResultInfo = if (err != null) {
-                    "Xử lý fallback ($err)"
+                    tr("Xử lý dự phòng ({0})", err)
                 } else {
-                    "Xử lý xong (${AiEnhancerHolder.lastBackend}) · ${bmp.width}×${bmp.height} · ${dtSec}s"
+                    tr("Xử lý xong ({0}) · {1}×{2} · {3}s", AiEnhancerHolder.lastBackend, bmp.width, bmp.height, dtSec)
                 }
             } catch (t: Throwable) {
-                aiResultInfo = "Lỗi xử lý: ${errText(t)}"
+                aiResultInfo = tr("Lỗi xử lý: {0}", errText(t))
             }
         }
         tRefined = System.nanoTime()

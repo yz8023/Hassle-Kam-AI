@@ -1829,9 +1829,9 @@ class MainActivity : Activity(), CameraController.Callback {
         if (::aiBadge.isInitialized) {
             if (bgQueueCount > 0) {
                 aiBadge.text = if (bgProgressPct > 0) {
-                    "Xử lý ${bgProgressPct}%${if (bgQueueCount > 1) " · $bgQueueCount" else ""}"
+                    tr("Xử lý {0}%", bgProgressPct) + (if (bgQueueCount > 1) " · $bgQueueCount" else "")
                 } else {
-                    "Xử lý · $bgQueueCount"
+                    tr("Xử lý · {0}", bgQueueCount)
                 }
                 aiBadge.visibility = View.VISIBLE
             } else {
@@ -2191,7 +2191,7 @@ class MainActivity : Activity(), CameraController.Callback {
 
     private fun showCaptureMenu() {
         val fxName = if (prefs.captureFx == 1) tr("Màn chập") else tr("Rửa film")
-        val wmNames = arrayOf(tr("Cổ điển"), "Gallery", tr("Dải thông số"), tr("Logo + tên máy"), tr("Chỉ logo"), tr("Nền màu ảnh"))
+        val wmNames = arrayOf(tr("Cổ điển"), tr("Gallery"), tr("Dải thông số"), tr("Logo + tên máy"), tr("Chỉ logo"), tr("Nền màu ảnh"))
         val items = ArrayList<MenuSheetItem>()
         // đổi thân máy: XPAN 65:24 ⇄ X2D II 4:3 (giao diện Hasselblad X2D II, mọi chức năng chụp giữ nguyên)
         items.add(
@@ -2202,17 +2202,17 @@ class MainActivity : Activity(), CameraController.Callback {
         items.add(MenuSheetItem(1, tr("Hiệu ứng chụp"), fxName) { showFxPicker() })
         run {
             val aiLvl = AiEnhanceLevel.fromCode(prefs.aiEnhance)
-            items.add(MenuSheetItem(17, tr("AI Mịn & Nét"), aiLvl.titleVi, aiLvl.code > 0) {
+            items.add(MenuSheetItem(17, tr("AI Mịn & Nét"), aiLvl.title, aiLvl.code > 0) {
                 val next = aiLvl.next()
                 prefs.aiEnhance = next.code
                 openedLensId = null
                 maybeOpen()
-                toast(tr("AI Mịn & Nét: {0}", next.titleVi))
+                toast(tr("AI Mịn & Nét: {0}", next.title))
             })
         }
         run {
             val on = prefs.hq && !prefs.hqRaw && !upOn
-            items.add(MenuSheetItem(2, "High quality", if (on) "LUNA Engine" else tr("Tắt"), on) { toggleHq(false) })
+            items.add(MenuSheetItem(2, tr("High quality"), if (on) "LUNA Engine" else tr("Tắt"), on) { toggleHq(false) })
         }
         // HQ RAW: luôn hiện để so sánh với High quality; ống kính không cho app ngoài lấy RAW thì ghi rõ và không bật được
         run {
@@ -2232,12 +2232,12 @@ class MainActivity : Activity(), CameraController.Callback {
         items.add(MenuSheetItem(11, tr("Hẹn giờ"), if (prefs.timer) tr("Cần gạt · tối đa 10s") else tr("Tắt"), prefs.timer) { toggleTimer() })
         // Night ART: gộp Phơi sáng lâu + Thiếu sáng; bấm vào mở menu hai nút
         items.add(MenuSheetItem(14, "Night ART", "( LUNA. Night Art 1 )", prefs.longExp || prefs.night) { showNightArtMenu() })
-        items.add(MenuSheetItem(8, tr("Lưới bố cục"), if (prefs.grid) "Chia 3 · 3×3" else tr("Tắt"), prefs.grid) {
+        items.add(MenuSheetItem(8, tr("Lưới bố cục"), if (prefs.grid) tr("Chia 3 · 3×3") else tr("Tắt"), prefs.grid) {
             prefs.grid = !prefs.grid
             ui.frame.grid = prefs.grid
         })
         // công tắc logo LUNA chỉ hiện khi đang bật chế độ chất lượng cao hoặc Night ART (phơi sáng lâu / thiếu sáng)
-        if (prefs.hq || prefs.night || prefs.longExp) items.add(MenuSheetItem(3, "Logo LUNA", if (prefs.hqLogo) tr("Bật") else tr("Tắt"), prefs.hqLogo) { prefs.hqLogo = !prefs.hqLogo })
+        if (prefs.hq || prefs.night || prefs.longExp) items.add(MenuSheetItem(3, tr("Logo LUNA"), if (prefs.hqLogo) tr("Bật") else tr("Tắt"), prefs.hqLogo) { prefs.hqLogo = !prefs.hqLogo })
         showMenuSheet(items) { hideBars() }
     }
 
@@ -2451,7 +2451,7 @@ class MainActivity : Activity(), CameraController.Callback {
         swLp.bottomMargin = dp(12f)
         box.addView(swRow, swLp)
 
-        val names = arrayOf(tr("Cổ điển"), "Gallery", tr("Dải thông số"), tr("Logo + tên máy"), tr("Chỉ logo"), tr("Nền màu ảnh"))
+        val names = arrayOf(tr("Cổ điển"), tr("Gallery"), tr("Dải thông số"), tr("Logo + tên máy"), tr("Chỉ logo"), tr("Nền màu ảnh"))
         val descs = arrayOf(tr("HASSELBLAD giữa, thông số dưới."), tr("Viền rộng, logo XPAN góc trái."), tr("Dải trắng mỏng, thông số bên phải."), tr("Tên máy | logo HASSELBLAD in ngay trong ảnh, không nền."), tr("Logo HASSELBLAD · Create to Inspire trong ảnh, không mã máy."), tr("Nền mờ theo màu ảnh, logo HASSELBLAD trên, tên máy + thông số dưới."))
         val row = LinearLayout(this)
         row.orientation = LinearLayout.HORIZONTAL

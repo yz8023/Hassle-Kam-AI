@@ -404,7 +404,7 @@ object LutStore {
      * Trả về mục mới; ném lỗi có thông báo tiếng Việt.
      */
     fun import(ctx: Context, uri: Uri): Entry {
-        val d = dir ?: throw IllegalStateException("LutStore chưa khởi tạo")
+        val d = dir ?: throw IllegalStateException(tr("LutStore chưa khởi tạo"))
         var disp: String? = null
         try {
             ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
